@@ -1,5 +1,3 @@
-# Python Code Style Guide
-
 This guide summarizes our Python code style conventions.
 
 ## General Style
