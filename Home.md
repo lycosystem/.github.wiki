@@ -4,8 +4,8 @@ Here we collect all information necessary for maintainers and contributors to co
 
 ## Content
 
-- [Code Style](Code%20Style.md)
-- [Branching Model](Branching%20Model.md)
-- [Commit Messages](Commit%20Messages.md)
+- [Code Style](Code-Style)
+- [Branching Model](Branching-Model)
+- [Commit Messages](Commit-Messages)
 
 We encourage all contributors to familiarize themselves with these guidelines to ensure a smooth collaboration experience.
