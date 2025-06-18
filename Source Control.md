@@ -1,0 +1,82 @@
+We follow some conventions and standard practice when it comes to [git] and [GitHub] usage. This document outlines these conventions and explains what depends on them.
+
+## Branching Model
+
+We follow the [git flow] branching model somewhat loosely. This means we try to have a clean `main` branch, where we only push versions of the code that are ready to be released.
+
+All development should happen on the dedicated `dev` branch. From this `dev` branch, we create feature or bugfix branches.
+
+When we are ready to release a new version of the code, we create a release branch and e.g. name it `release-x.y.z` from the `dev` branch. Then, on [GitHub], we create a pull request to merge this release branch into the `main` branch.
+
+This pull request should also trigger one or two [GitHub Actions] workflows. Typically, before one merges the release branch into the `main` branch, we want to ensure that e.g. all automated tests pass, or the package and documentation are built correctly. These checks are defined in the `.github/workflows` directory.
+
+Here is a visual representation of how this may look like:
+
+```mermaid
+%%{init: {'gitGraph': {'rotateCommitLabel': false}, 'theme': 'base'} }%%
+gitGraph
+    commit id: "initial commit"
+    branch dev
+    checkout dev
+    commit id: "some dev stuff"
+    branch feature-1
+    checkout feature-1
+    commit id: "add this"
+    commit id: "fix this"
+    commit id: "refactor"
+    checkout dev
+    merge feature-1
+    branch release-x.y.z
+    checkout release-x.y.z
+    commit id: "update changelog"
+    checkout main
+    merge release-x.y.z tag: "x.y.z"
+    checkout dev
+    merge main
+    branch feature-2
+    commit id: "add feat"
+    commit id: "new test"
+```
+
+## Commit Messages
+
+We use [conventional commits] for our commit messages. This is a standardized way of writing commit messages that allows us later to automatically compile a changelog from the commit history using a tool like [git-cliff].
+
+These [conventional commits] allow a range of commit types, contexts, and so on, but we typically use the following simple "sub-scheme":
+
+```txt
+<type>: <short description>
+
+<optional long description>
+
+<optional footer>
+```
+
+Where `<type>` may be one of the keywords that are defined in each `.pre-commit-config.yaml` file. We currently use the following types:
+
+- `build`: changes of the build system or dependencies
+- `change`: commit alters the implementation of an existing feature
+- `chore`: technical or maintenance task not related to feature or user story
+- `ci`: edits to the continuous integration scripts/configuration
+- `deprecate`: a feature or functionality will be deprecated
+- `docs`: add, update of revise the documentation
+- `feat`: a new feature was implemented (bump MINOR version)
+- `fix`: an issue or bug has been fixed (bump PATCH version)
+- `perf`: performance improvements that do not alter existing behaviour
+- `refactor`: update shuffles code around but does not alter functionality
+- `remove`: a feature or functionality is removed
+- `style`: source code is improved w.r.t. its code quality
+- `test`: commits enhance or add to the test suite
+- `merge`: merge one branch into another. Should be ignored by git-chglog
+- `revert`: revert previous commit(s). Should be ignored by git-chglog
+
+The first line should be shorter than 50 characters and should be written in the imperative mood (e.g. "add", "fix", "update"). The second line should be empty, and the third line can contain a longer description with at most 72 characters per line.
+
+The `<footer>` can contain e.g. references to issues on [GitHub]. If a commit fixes issue #123, then the footer could contain `Fixes: #123`. This will automatically close the [GitHub] issue when the commit is merged into the `main` branch.
+
+[git]: https://git-scm.com/
+[GitHub]: https://github.com
+[GitHub Actions]: https://docs.github.com/en/actions
+[git flow]: https://nvie.com/posts/a-successful-git-branching-model
+[conventional commits]: https://www.conventionalcommits.org/en/v1.0.0/
+[git-cliff]: https://git-cliff.org/
