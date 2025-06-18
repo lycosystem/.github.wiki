@@ -40,7 +40,7 @@ gitGraph
 
 ## Commit Messages
 
-We use [conventional commits] for our commit messages. This is a standardized way of writing commit messages that allows us later to automatically compile a changelog from the commit history using a tool like [git-cliff].
+We use [conventional commits] for our commit messages. This is a standardized way of writing commit messages that allows us later to automatically compile a changelog from the commit history using a tool like [git-cliff] (see also the next section).
 
 These [conventional commits] allow a range of commit types, contexts, and so on, but we typically use the following simple "sub-scheme":
 
@@ -74,9 +74,44 @@ The first line should be shorter than 50 characters and should be written in the
 
 The `<footer>` can contain e.g. references to issues on [GitHub]. If a commit fixes issue #123, then the footer could contain `Fixes: #123`. This will automatically close the [GitHub] issue when the commit is merged into the `main` branch.
 
+## Changelog Generation
+
+To generate the changelog, we use the [git-cliff] tool. So, after a release branch has been created, we can run the following command to output the changes since the last version `1.2.3` to the terminal:
+
+```bash
+git cliff 1.2.3..
+```
+
+The we copy that and paste it to the top of the `CHANGELOG.md` file. Don't forget to update the version number in the `CHANGELOG.md` file, as well as any links to issues and [GitHub] diffs.
+
+> [!NOTE]
+> We do recommend you go through the generated changelog and make any necessary adjustments. Sometimes the commit messages are overly brief or abbreviated, and it might make sense to add some more context to the changelog entry.
+
+## Semantic Versioning
+
+We follow [semantic versioning] for our releases. This means that we use a version number in the format `MAJOR.MINOR.PATCH`, where:
+
+- `MAJOR` version is incremented when we make incompatible API changes,
+- `MINOR` version is incremented when we add functionality in a backwards-compatible manner,
+- `PATCH` version is incremented when we make backwards-compatible bug fixes.
+
+We try to follow this as closely as possible, but being fully compliant with [semantic versioning] is not always possible.
+
+To fix the version number, we use git tags on the main branch. For example, after the release branch has been merged into the `main` branch, we can tag the commit with the new version number:
+
+```bash
+git tag 1.2.4
+git push --tags
+```
+
+Since the version of the Python package is derived from the git tag (see the `dynamic` field in the `pyproject.toml` file), this will also update the version of the Python package when anybody clones and installs the code from the `main` branch.
+
+Similarly, the [GitHub Actions] workflow will automatically pick up the new version number and build and publish the package using that new version number.
+
 [git]: https://git-scm.com/
 [GitHub]: https://github.com
 [GitHub Actions]: https://docs.github.com/en/actions
 [git flow]: https://nvie.com/posts/a-successful-git-branching-model
 [conventional commits]: https://www.conventionalcommits.org/en/v1.0.0/
 [git-cliff]: https://git-cliff.org/
+[semantic versioning]: https://semver.org/
