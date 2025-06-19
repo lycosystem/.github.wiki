@@ -104,9 +104,28 @@ git tag 1.2.4
 git push --tags
 ```
 
-Since the version of the Python package is derived from the git tag (see the `dynamic` field in the `pyproject.toml` file), this will also update the version of the Python package when anybody clones and installs the code from the `main` branch.
+Since the version of the Python package is derived from the git tag (see the `dynamic` field in the `pyproject.toml` file), this will also update the version of the Python package when anybody clones and installs the code from the `main` branch. This is achieved by a package called [`setuptools-scm`](https://setuptools-scm.readthedocs.io/en/stable/usage/), which - at build time - reads the latest git tag and uses it as the version number for the package. Note that you do not need to install this package separately. In the `pyproject.toml` file, we have the following configuration:
 
-Similarly, the [GitHub Actions] workflow will automatically pick up the new version number and build and publish the package using that new version number.
+```toml
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+dynamic = ["version"]
+```
+
+This means that when you install the package using e.g. `pip install .`, pip will ensure that both `setuptools` and `setuptools-scm` are installed and the version number is dynamically determined.
+
+Similarly, since the [GitHub Actions] workflow will also use the defined `build-system`, it too automatically picks up the new version number and builds and publishes the package using that new version number.
+
+See also the [python project documentation](Python-Porject) in this wiki for more info.
+
+## Further Reading
+
+- [Git Best Practices](https://www.freecodecamp.org/news/git-best-practices-commits-and-code-reviews/)
+- [Contributing on GitHub](https://www.dataschool.io/how-to-contribute-on-github/)
+- [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 [git]: https://git-scm.com/
 [GitHub]: https://github.com
