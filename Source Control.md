@@ -119,7 +119,7 @@ This means that when you install the package using e.g. `pip install .`, pip wil
 
 Similarly, since the [GitHub Actions] workflow will also use the defined `build-system`, it too automatically picks up the new version number and builds and publishes the package using that new version number.
 
-See also the [python project documentation](Python-Porject) in this wiki for more info.
+See also the [python project documentation](Python-Project#Build-System) in this wiki for more info.
 
 ## Further Reading
 

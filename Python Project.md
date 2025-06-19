@@ -26,6 +26,32 @@ my_project/
 > [!IMPORTANT]
 > Some repositories might still use a so-called "flat" layout, where the code lives in the root directory of the repository instead of a `src` directory. This seems simpler, but is not recommended. See [this article](https://hynek.me/articles/testing-packaging/) for more information on why we prefer the `src` layout.
 
+## Build System
+
+In the `pyproject.toml` file, one also defines how exactly the package should be built. This is done using the `build-system` table. Here is an example of how this looks like in our case:
+
+```toml
+[project]
+name = "my_package"
+...
+dynamic = ["version"]   # This tells setuptools to dynamically determine the version
+
+[build-system]
+requires = [
+    "setuptools >= 64",
+    "setuptools_scm",   # Necessary to determine version from git tags
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]   # Anything in here defines *how* to get version from git tags
+write_to = "src/my_package/_version.py"
+local_scheme = "no-local-version"
+```
+
+This configuration specifies that we use `setuptools` as the build system, and that we want to dynamically determine the version of the package using `setuptools_scm`, which reads the latest git tag and uses it as the version number. The `write_to` option specifies where to write the version information, which is useful for importing it in the code.
+
+There are many other build systems available for Python, but on the surface, the user will very likely not notice any difference.
+
 ## Dependencies
 
 Every `pyproject.toml` file also contains the a list of dependencies that are necessary to run/use the package. This should be minimal in the sense that it only contains the dependencies that are absolutely necessary to run the package. Anything necessary to test the code, build the documentation, or is used during development should be listed in the respective optional dependencies.
