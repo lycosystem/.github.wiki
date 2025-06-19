@@ -123,6 +123,7 @@ See also the [python project documentation](Python-Project#Build-System) in this
 
 ## Further Reading
 
+- [pre-commit](Development-Setup#3-setup-pre-commit-hooks) setup to ensure a minimum level of code quality
 - [Git Best Practices](https://www.freecodecamp.org/news/git-best-practices-commits-and-code-reviews/)
 - [Contributing on GitHub](https://www.dataschool.io/how-to-contribute-on-github/)
 - [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)

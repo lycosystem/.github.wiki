@@ -1,4 +1,4 @@
-Below follow some explanations on hat initial setup needs to be done when one wants to develop and contribute to a code base.
+Below follow some explanations on what initial setup needs to be done when one wants to develop and contribute to a code base.
 
 ## Machine-Wide Setup
 
@@ -69,6 +69,11 @@ pre-commit install
 > ```
 >
 > Then, don't forget to commit the changes that were made to the `.pre-commit-config.yaml` file.
+
+## Further Reading
+
+- For source control best practices, check out the [Source Control](Source-Control) page in this wiki.
+- For Python project setup, refer to the [Python Project](Python-Project) page.
 
 [git]: https://git-scm.com/
 [Python]: https://www.python.org/

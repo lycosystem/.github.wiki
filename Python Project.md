@@ -52,6 +52,8 @@ This configuration specifies that we use `setuptools` as the build system, and t
 
 There are many other build systems available for Python, but on the surface, the user will very likely not notice any difference.
 
+For the actual source control and versioning, refer to [the source control page](Source-Control#semantic-versioning) in this wiki.
+
 ## Dependencies
 
 Every `pyproject.toml` file also contains the a list of dependencies that are necessary to run/use the package. This should be minimal in the sense that it only contains the dependencies that are absolutely necessary to run the package. Anything necessary to test the code, build the documentation, or is used during development should be listed in the respective optional dependencies.
