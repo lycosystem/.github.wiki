@@ -141,7 +141,7 @@ python:
 
 To show off the success (or failure) of our fancy automations, we can add badges to the README file of our repository. Both every [GitHub Actions] workflow and the [Read the Docs] documentation build provide badges in the form of dynamic images that we can use.
 
-E.g.. the testing workflow of the [lycosystem/lymph] repository has the following badge:
+E.g., the testing workflow of the [lycosystem/lymph] repository has the following badge:
 
 ```markdown
 [![test badge](https://github.com/lycosystem/lymph/actions/workflows/tests.yml/badge.svg?style=flat)](https://github.com/lycosystem/lymph/actions)
