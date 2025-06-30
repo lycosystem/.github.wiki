@@ -19,6 +19,8 @@ on:
 
 In our repos, we typically have some workflows run on every pull request, like automated tests and a build-and-publish action that builds the package and publishes it to TestPyPI. So, as soon as we think a new version is ready, we create the pull request and when the triggered workflows fail, we can fix the issues before merging the pull request.
 
+![Completed checks that were automatically triggered by a pull request](images/pull-request-checks.png)
+
 ### Jobs and Steps
 
 A workflow consists of one or more jobs, which are executed in parallel by default, except if they depend on each other. Each job can have multiple steps, which are executed sequentially. Most of our actions only have one job with a couple of steps.
@@ -98,6 +100,8 @@ jobs:
 For this to succeed, we must have a PyPI account, go to "Publishing" and "Add a new pending publisher" if we haven't already done so. There we need to specify the name of the project, which GitHub user or organization the built package will be coming from, the repository name, as well as the environment and workflow name. Only if everything matches, the package will be published to PyPI.
 
 If you already have a project set up, you can to to the project page on PyPI and manage the "Publishing" settings there.
+
+![A defined environment in a project's publishing page](images/pypi-project-publishing.png)
 
 ## Building the Documentation
 
