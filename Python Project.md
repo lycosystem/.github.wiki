@@ -97,14 +97,17 @@ We use [pytest] for testing our code. However, some older tests may still be wri
 
 Also, we are big fans of [doctests]! Especially for small and simple functions that can be tested without any fancy setup, these serve a double purpose: they are both documentation and tests at the same time, which falls squarely into the DRY (Don't Repeat Yourself) principle.
 
-The default way to run the tests would simply be the following command:
+The default way to run the [doctests] would simply be the following command:
 
 ```bash
-pytest --doctest-modules
+pytest --doctest-modules src/my_package
 ```
 
 > [!WARNING]
-> Not sure this still works with the `src` layout, since it might not discover the doctests in the modules...
+> This will *NOT* test the installed version of the package, but rather the source code. I think there is no straightforward way to run [doctests] on the installed version of the package. This is why we typically first run [pytest] against the installed version and only then run the [doctests] against the source code.
+
+[pytest]: https://docs.pytest.org/en/stable/
+[unittest]: https://docs.python.org/3/library/unittest.html
 
 ## Documentation
 
@@ -155,6 +158,10 @@ Let's break down what's nice about this function and its docstring:
 
 > [!NOTE]
 > We do *not* use the docstring notation where a list of parameters is given, followed by a description of each parameter. When descriptive names and type hints are used, a lot of this is redundant and makes the docstring unnecessarily long. Instead, we try to mention every parameter in the main description of the function. This is, by the way, also how the main [Python docs] do it.
+
+Below is how the rendered documentation of the above function looks like:
+
+![screenshot of the lyDATA package docs](images/lydata-docs-example.png)
 
 ### Sphinx Configuration
 
