@@ -80,3 +80,4 @@ pre-commit install
 [uv]: https://astral.sh/uv/
 [pre-commit]: https://pre-commit.com/
 [ruff]: https://docs.astral.sh/ruff/
+[git-cliff]: https://git-cliff.org/
